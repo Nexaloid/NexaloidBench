@@ -1,0 +1,86 @@
+# NexaloidBench
+
+一个可复现的分词基准测评仓库：把规则、词典、统计、神经四类分词器放在同一份冻结
+树库 gold 上，用同一个打分器比较。
+
+这个仓库只回答一个窄问题：**同一份 gold、同一个指标下，我们真能跑起来的分词器，
+在准确率、错误形态、速度和许可上分别是什么样？**
+
+## 结果
+
+最近一次运行：`test` 划分、四种语言、25 行。完整表格见
+[`results/RESULTS.md`](results/RESULTS.md)，原始数据在 `results/results.json`。
+
+| 语言 | 最好成绩 | F1 | 本引擎 |
+|---|---|---|---|
+| 中文 | `nexaloid` | **0.7931** | 0.7931 |
+| 日文 | `mecab-unidic` | 0.9911 | 0.9471（`nexaloid+pack`） |
+| 泰文 | `nexaloid+pack` | **0.8480** | 0.8480 |
+| 英文 | `nexaloid` | **0.9782** | 0.9782 |
+
+这张表有两件事必须一起读：
+
+- **日文不是公平竞赛。** MeCab + UniDic 与 UD 树库的一致率 0.991，因为树库的词边界
+  本来就采用 UniDic 短单位词。这是**标注约定相同**，不是分析器更强。我们的 0.947
+  是同一份 gold 上测的，跨工具比较仍然一致，但绝对数字反映的是那套约定。
+- **只给 F1 不给错误形态，等于只给一半。** 每行都记录 merges（我们合、金标分）和
+  splits（我们分、金标合）——同样的 F1 可能来自过度合并，也可能来自过度切分，这是
+  两个相反的工程问题。
+
+## 测什么
+
+基于 UTF-8 字节跨度的边界 F1，同时记录合并数、切分数和每秒字符数。指标定义、gold
+约定和效度威胁写在 [`docs/method.md`](docs/method.md)，适配器契约写在
+[`docs/adapters.md`](docs/adapters.md)。
+
+## Gold
+
+| 语言 | 来源 | test | dev |
+|---|---|---|---|
+| 中文 | UD_Chinese-GSD | 500 | 500 |
+| 日文 | UD_Japanese-GSD | 543 | 507 |
+| 泰文 | UD_Thai-PUD | 800 | 200 |
+| 英文 | UD_English-EWT | 2,077 | 2,001 |
+
+泰文、日文、英文与各自语言仓库发布的 gold **逐字节一致**，所以这里的数字可以和那边
+的发布门禁直接对照。中文由本仓库从 UD_Chinese-GSD 转换。每个划分的 SHA-256 钉在
+`data/gold/manifest.json`。
+
+## 复现
+
+```bash
+pip install -r requirements.txt
+python tools/fetch_gold.py --check     # 确认 gold 没变
+python tools/run_benchmark.py          # 全部适配器，test 划分
+python tools/render_results.py         # 重新生成 results/RESULTS.md
+```
+
+常用参数：
+
+```bash
+python tools/run_benchmark.py --split dev
+python tools/run_benchmark.py --languages zh --adapters nexaloid,jieba
+python tools/run_benchmark.py --list
+```
+
+依赖缺失的适配器记为 **skip**，不算失败：「装不上」和「跑分低」是两件不同的事实。
+
+## 适配器
+
+规则类：`whitespace`、`uax29`（Unicode）、`sacremoses-moses`（Moses）。
+词典类：`jieba`、`nexaloid`、`nexaloid+pack`、`pythainlp-newmm`、
+`pythainlp-longest`、`sudachi-a/b/c`。
+统计类：`pkuseg`、`thulac`、`mecab-unidic`。
+神经类：`attacut`。
+
+新增一个适配器 = `bench/adapters/` 下一个文件 + 注册表一行，见
+[`docs/adapters.md`](docs/adapters.md)。
+
+## 许可
+
+代码 Apache-2.0（见 `LICENSE`）。Gold 沿用各树库自己的许可，记录在
+`data/gold/manifest.json`；适配器库的许可记录在每一行结果里。
+
+---
+
+[English version](README.md)

@@ -1,0 +1,94 @@
+# NexaloidBench
+
+A reproducible word-segmentation benchmark across tokenizer families: rule-based,
+dictionary, statistical and neural, scored against frozen treebank gold with one
+scorer.
+
+The question this repository answers is narrow and honest: **on the same frozen gold,
+with the same metric, how do the tokenizers we can actually run compare — in accuracy,
+in failure mode, in speed, and in licence?**
+
+## Results
+
+Latest run: `test` split, four languages, 25 rows. Full tables in
+[`results/RESULTS.md`](results/RESULTS.md); raw data in `results/results.json`.
+
+| language | best tokenizer | F1 | this engine |
+|---|---|---|---|
+| Chinese | `nexaloid` | **0.7931** | 0.7931 |
+| Japanese | `mecab-unidic` | 0.9911 | 0.9471 (`nexaloid+pack`) |
+| Thai | `nexaloid+pack` | **0.8480** | 0.8480 |
+| English | `nexaloid` | **0.9782** | 0.9782 |
+
+Two things must be read with the table:
+
+- **Japanese is not a fair race.** MeCab + UniDic agrees with the UD treebank at 0.991
+  because the treebank's word boundaries follow UniDic short-unit words. That is a
+  shared convention, not a better analyser. Our 0.947 is measured against the same
+  gold, so the comparison across tools is consistent, but the absolute number reflects
+  that convention.
+- **A number without its failure mode is half a number.** Every row records merges and
+  splits: the same F1 can come from joining too much or cutting too much, and those are
+  opposite engineering problems.
+
+## What is measured
+
+Boundary F1 over UTF-8 byte spans. Merges, splits, and characters per second are
+recorded next to it. The metric, the gold convention and the threats to validity are in
+[`docs/method.md`](docs/method.md); the adapter contract is in
+[`docs/adapters.md`](docs/adapters.md).
+
+## Gold
+
+| language | source | test | dev |
+|---|---|---|---|
+| Chinese | UD_Chinese-GSD | 500 | 500 |
+| Japanese | UD_Japanese-GSD | 543 | 507 |
+| Thai | UD_Thai-PUD | 800 | 200 |
+| English | UD_English-EWT | 2,077 | 2,001 |
+
+Thai, Japanese and English are byte-identical to the gold their language repositories
+publish, so a row here can be compared with a release gate there. Chinese is converted
+from UD_Chinese-GSD by this repository. Every split is pinned by SHA-256 in
+`data/gold/manifest.json`.
+
+## Reproducing
+
+```bash
+pip install -r requirements.txt
+python tools/fetch_gold.py --check     # gold unchanged?
+python tools/run_benchmark.py          # every adapter, test split
+python tools/render_results.py         # regenerate results/RESULTS.md
+```
+
+Useful flags:
+
+```bash
+python tools/run_benchmark.py --split dev
+python tools/run_benchmark.py --languages zh --adapters nexaloid,jieba
+python tools/run_benchmark.py --list
+```
+
+An adapter whose dependency is missing is reported as a skip, not a failure: "could not
+install it" and "it scored badly" are different facts.
+
+## Adapters
+
+Rule: `whitespace`, `uax29` (Unicode), `sacremoses-moses` (Moses).
+Dictionary: `jieba`, `nexaloid`, `nexaloid+pack`, `pythainlp-newmm`,
+`pythainlp-longest`, `sudachi-a/b/c`.
+Statistical: `pkuseg`, `thulac`, `mecab-unidic`.
+Neural: `attacut`.
+
+Adding one takes a file in `bench/adapters/` and one line in the registry; see
+[`docs/adapters.md`](docs/adapters.md).
+
+## Licence
+
+Code: Apache-2.0 (see `LICENSE`). Gold: each treebank keeps its own licence, recorded
+in `data/gold/manifest.json`. Adapter libraries keep theirs, recorded in every result
+row.
+
+---
+
+[中文版](README.zh-CN.md)

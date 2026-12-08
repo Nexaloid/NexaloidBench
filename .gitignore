@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.venv/
+
+# Downloaded CoNLL-U sources: the converted, hashed gold is committed instead.
+data/raw/

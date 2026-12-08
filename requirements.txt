@@ -1,0 +1,14 @@
+# Pinned versions of the tokenizers this benchmark runs.
+# `python tools/run_benchmark.py` reports any adapter whose import fails as a skip,
+# so a partial environment still produces a valid (smaller) run.
+jieba==0.42.1
+pkuseg==0.0.25
+thulac==0.2.2
+pythainlp==5.4.0
+attacut==1.0.6
+sudachipy==0.7.0
+sudachidict-core==20261015
+fugashi==1.5.2
+unidic-lite==1.0.8
+uniseg==0.10.1
+sacremoses==0.2.0

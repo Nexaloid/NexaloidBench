@@ -1,0 +1,76 @@
+{
+  "schema": "nexaloid.bench.gold.v1",
+  "note": "Surface-token gold: a UD multi-word-token range replaces the words it expands to, so contractions stay one span. Spans are UTF-8 byte offsets over the original text.",
+  "languages": [
+    {
+      "language": "zh-Hans",
+      "dir": "zh",
+      "source": "UD_Chinese-GSD",
+      "url": "https://github.com/UniversalDependencies/UD_Chinese-GSD",
+      "licence": "CC-BY-SA-4.0",
+      "splits": {
+        "dev": {
+          "sentences": 500,
+          "sha256": "03b6ae7186c8c4c7d41733d562a603bea73944c0d691bcc06b6a7b72f4ce15e4",
+          "source_file": "zh_gsd-ud-dev.conllu"
+        },
+        "test": {
+          "sentences": 500,
+          "sha256": "a72e237c628000dbb7643a60ce826d15c8f4dbea0a683bec3bca5a34ab6a1b75",
+          "source_file": "zh_gsd-ud-test.conllu"
+        }
+      }
+    },
+    {
+      "language": "th",
+      "dir": "th",
+      "source": "UD_Thai-PUD",
+      "licence": "CC-BY-SA-3.0",
+      "copied_from": "NexaloidThai/data/languages/th/gold",
+      "splits": {
+        "dev": {
+          "sentences": 200,
+          "sha256": "2702fc0c9f91f1b889ee1bda0a91c0908dead773116e5c5bcb67de49f26c05c5"
+        },
+        "test": {
+          "sentences": 800,
+          "sha256": "93a23166b64463a9612fdf64788810514f3898d9e362e4d3f9297c8033a43786"
+        }
+      }
+    },
+    {
+      "language": "ja",
+      "dir": "ja",
+      "source": "UD_Japanese-GSD",
+      "licence": "CC-BY-SA-4.0",
+      "copied_from": "NexaloidJapanese/data/languages/ja/gold",
+      "splits": {
+        "dev": {
+          "sentences": 507,
+          "sha256": "928a6a81c852c7f106b56289a8cada731c2c012cc6d89c337ce296cd0f03554b"
+        },
+        "test": {
+          "sentences": 543,
+          "sha256": "5bd418dde62d5896641354ed966fb21b61ffab04cc483d3f483cc81d2c079ad8"
+        }
+      }
+    },
+    {
+      "language": "en",
+      "dir": "en",
+      "source": "UD_English-EWT",
+      "licence": "CC-BY-SA-4.0",
+      "copied_from": "Nexaloid/data/testdata/lang_en/gold",
+      "splits": {
+        "dev": {
+          "sentences": 2001,
+          "sha256": "04e71b83adbca38f9fe9fa611546e3f8a61652a26258fe2f344df4bea931d6f1"
+        },
+        "test": {
+          "sentences": 2077,
+          "sha256": "b9250e2e6533ef98cab149eb5b2a82554782dd7dae65ff382ad6997468300c87"
+        }
+      }
+    }
+  ]
+}
