@@ -155,6 +155,82 @@
       }
     },
     {
+      "language": "hi",
+      "dir": "hi",
+      "source": "UD_Hindi-HDTB",
+      "url": "https://github.com/UniversalDependencies/UD_Hindi-HDTB",
+      "licence": "CC-BY-SA-4.0",
+      "splits": {
+        "dev": {
+          "sentences": 1659,
+          "sha256": "666170a57a99b9c5ce9b0dbb8f95dc9bddfb5cd7de43ff4bdd1bc60510a5a058",
+          "source_file": "hi_hdtb-ud-dev.conllu"
+        },
+        "test": {
+          "sentences": 1684,
+          "sha256": "46f98bd53a990383cb7b1775a127002fb3c92dabfd25d7398088ecb03fd97a6d",
+          "source_file": "hi_hdtb-ud-test.conllu"
+        }
+      }
+    },
+    {
+      "language": "tr",
+      "dir": "tr",
+      "source": "UD_Turkish-IMST",
+      "url": "https://github.com/UniversalDependencies/UD_Turkish-IMST",
+      "licence": "CC-BY-SA-4.0",
+      "splits": {
+        "dev": {
+          "sentences": 1100,
+          "sha256": "e44bb1cabdfef1342b3680a1a2a8d875a5460a3708d00c08d056165ddaf3336e",
+          "source_file": "tr_imst-ud-dev.conllu"
+        },
+        "test": {
+          "sentences": 1100,
+          "sha256": "eb2fbfc9f91035e78cfafed05b804e8764741e505b46b2791259ac10499cbc38",
+          "source_file": "tr_imst-ud-test.conllu"
+        }
+      }
+    },
+    {
+      "language": "he",
+      "dir": "he",
+      "source": "UD_Hebrew-HTB",
+      "url": "https://github.com/UniversalDependencies/UD_Hebrew-HTB",
+      "licence": "CC-BY-SA-4.0",
+      "splits": {
+        "dev": {
+          "sentences": 484,
+          "sha256": "56172c4e590bf2199841d31050bb82339151d3910247491787c6127c6c6ad65d",
+          "source_file": "he_htb-ud-dev.conllu"
+        },
+        "test": {
+          "sentences": 491,
+          "sha256": "05157afc63bf9869840aba23fbe5f1aff3aa3babcbdfd901736c72493a729b68",
+          "source_file": "he_htb-ud-test.conllu"
+        }
+      }
+    },
+    {
+      "language": "el",
+      "dir": "el",
+      "source": "UD_Greek-GDT",
+      "url": "https://github.com/UniversalDependencies/UD_Greek-GDT",
+      "licence": "CC-BY-SA-4.0",
+      "splits": {
+        "dev": {
+          "sentences": 403,
+          "sha256": "862b95701b5a06489cb2769736ce4073cafb3a39c6d942d967486c91fcb0391d",
+          "source_file": "el_gdt-ud-dev.conllu"
+        },
+        "test": {
+          "sentences": 456,
+          "sha256": "1b94ef5b8f74d66e0e8dc8348452609a5ef739c444c109566f6a207e8b9dbd33",
+          "source_file": "el_gdt-ud-test.conllu"
+        }
+      }
+    },
+    {
       "language": "th",
       "dir": "th",
       "source": "UD_Thai-PUD",

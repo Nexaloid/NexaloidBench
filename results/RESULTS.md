@@ -20,6 +20,10 @@ Every number is boundary F1 over UTF-8 byte spans against the frozen gold in `da
 | Spanish (es) | `nexaloid` | **0.9513** | dictionary |
 | French (fr) | `nexaloid` | **0.8703** | dictionary |
 | Russian (ru) | `nexaloid` | **0.8490** | dictionary |
+| Hindi (hi) | `nexaloid` | **0.9957** | dictionary |
+| Turkish (tr) | `nexaloid` | **0.8113** | dictionary |
+| Hebrew (he) | `nexaloid` | **0.8849** | dictionary |
+| Greek (el) | `nexaloid` | **0.9407** | dictionary |
 
 ## Caveats that change how these numbers should be read
 
@@ -136,4 +140,36 @@ Gold: UD_Russian-GSD test (601 sentences).
 | tokenizer | family | F1 | P | R | merges | splits | chars/s | scored | licence |
 |---|---|---|---|---|---|---|---|---|---|
 | `nexaloid` | dictionary | **0.8490** | 0.8381 | 0.8601 | 564 | 417 | 678,094 | 601 | apache-2.0 |
+
+## Hindi (hi)
+
+Gold: UD_Hindi-HDTB test (1,684 sentences).
+
+| tokenizer | family | F1 | P | R | merges | splits | chars/s | scored | licence |
+|---|---|---|---|---|---|---|---|---|---|
+| `nexaloid` | dictionary | **0.9957** | 0.9943 | 0.9971 | 0 | 102 | 729,976 | 1684 | apache-2.0 |
+
+## Turkish (tr)
+
+Gold: UD_Turkish-IMST test (1,100 sentences).
+
+| tokenizer | family | F1 | P | R | merges | splits | chars/s | scored | licence |
+|---|---|---|---|---|---|---|---|---|---|
+| `nexaloid` | dictionary | **0.8113** | 0.8633 | 0.7652 | 1124 | 27 | 946,984 | 1100 | apache-2.0 |
+
+## Hebrew (he)
+
+Gold: UD_Hebrew-HTB test (491 sentences).
+
+| tokenizer | family | F1 | P | R | merges | splits | chars/s | scored | licence |
+|---|---|---|---|---|---|---|---|---|---|
+| `nexaloid` | dictionary | **0.8849** | 0.9268 | 0.8466 | 590 | 0 | 733,773 | 491 | apache-2.0 |
+
+## Greek (el)
+
+Gold: UD_Greek-GDT test (456 sentences).
+
+| tokenizer | family | F1 | P | R | merges | splits | chars/s | scored | licence |
+|---|---|---|---|---|---|---|---|---|---|
+| `nexaloid` | dictionary | **0.9407** | 0.9570 | 0.9249 | 380 | 23 | 792,283 | 456 | apache-2.0 |
 

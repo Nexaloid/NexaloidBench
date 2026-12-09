@@ -10,7 +10,7 @@ in failure mode, in speed, and in licence?**
 
 ## Results
 
-Latest run: `test` split, eleven languages, 32 rows. Full tables in
+Latest run: `test` split, fifteen languages, 36 rows. Full tables in
 [`results/RESULTS.md`](results/RESULTS.md); raw data in `results/results.json`.
 
 | language | best tokenizer | F1 | this engine |
@@ -26,6 +26,10 @@ Latest run: `test` split, eleven languages, 32 rows. Full tables in
 | Spanish | `nexaloid` | **0.9513** | 0.9513 |
 | French | `nexaloid` | **0.8703** | 0.8703 |
 | Russian | `nexaloid` | **0.8490** | 0.8490 |
+| Hindi | `nexaloid` | **0.9957** | 0.9957 |
+| Turkish | `nexaloid` | **0.8113** | 0.8113 |
+| Hebrew | `nexaloid` | **0.8849** | 0.8849 |
+| Greek | `nexaloid` | **0.9407** | 0.9407 |
 
 Vietnamese is scored with the base dictionary only: UD words are multi-syllable while the
 engine's `vi` profile splits at syllable boundaries (2,174 splits, 0 merges), so the row
@@ -35,7 +39,7 @@ pack is not shipped.
 
 Korean and Arabic are measured with the base dictionary only. Korean UD tokens are eojeol and the `ko` profile keeps them whole (48 merges, 406 splits); Arabic is space-delimited and the boundary profile contributes rules (658 merges, 0 splits). Indonesian was dropped from the run: the engine has no `id` profile, and a benchmark row for an unsupported tag would report a configuration error as a score.
 
-German, Spanish, French and Russian also use the base dictionary only. Their errors are merge-heavy: German 919 merges and 340 splits, French 783 and 18, Russian 564 and 417, Spanish 366 and 7. Merges are places where the engine joined words the treebank keeps apart (compounds, contractions); splits are the opposite. A high F1 can hide either, which is why both columns stay next to it.
+German, Spanish, French and Russian also use the base dictionary only. Their errors are merge-heavy: German 919 merges and 340 splits, French 783 and 18, Russian 564 and 417, Spanish 366 and 7. Merges are places where the engine joined words the treebank keeps apart (compounds, contractions); splits are the opposite. A high F1 can hide either, which is why both columns stay next to it. Hindi is nearly solved by the rule layer (0 merges, 102 splits). Turkish is the opposite: 1,124 merges against 27 splits, because the engine joins suffix sequences the treebank keeps as separate words. Hebrew has 590 merges and no splits; Greek 380 and 23.
 
 Two things must be read with the table:
 

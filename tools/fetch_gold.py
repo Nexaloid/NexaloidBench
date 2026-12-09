@@ -61,6 +61,10 @@ UD_TREES = [
     ("UD_Spanish-GSD", "es_gsd", "es", "es"),
     ("UD_French-GSD", "fr_gsd", "fr", "fr"),
     ("UD_Russian-GSD", "ru_gsd", "ru", "ru"),
+    ("UD_Hindi-HDTB", "hi_hdtb", "hi", "hi"),
+    ("UD_Turkish-IMST", "tr_imst", "tr", "tr"),
+    ("UD_Hebrew-HTB", "he_htb", "he", "he"),
+    ("UD_Greek-GDT", "el_gdt", "el", "el"),
 ]
 
 
