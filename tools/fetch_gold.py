@@ -57,6 +57,10 @@ UD_TREES = [
     ("UD_Vietnamese-VTB", "vi_vtb", "vi", "vi"),
     ("UD_Korean-GSD", "ko_gsd", "ko", "ko"),
     ("UD_Arabic-PADT", "ar_padt", "ar", "ar"),
+    ("UD_German-GSD", "de_gsd", "de", "de"),
+    ("UD_Spanish-GSD", "es_gsd", "es", "es"),
+    ("UD_French-GSD", "fr_gsd", "fr", "fr"),
+    ("UD_Russian-GSD", "ru_gsd", "ru", "ru"),
 ]
 
 

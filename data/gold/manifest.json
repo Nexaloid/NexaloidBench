@@ -79,6 +79,82 @@
       }
     },
     {
+      "language": "de",
+      "dir": "de",
+      "source": "UD_German-GSD",
+      "url": "https://github.com/UniversalDependencies/UD_German-GSD",
+      "licence": "CC-BY-SA-4.0",
+      "splits": {
+        "dev": {
+          "sentences": 799,
+          "sha256": "57cdd786b3b5c965a3ad4d89a2b9ddec83c89bed88e669565de5be2931a5c4a6",
+          "source_file": "de_gsd-ud-dev.conllu"
+        },
+        "test": {
+          "sentences": 977,
+          "sha256": "3aa55bac7a21d4c990e1235cbe97271e2825c5cf3bddf8b5a11744fc1ba53a8d",
+          "source_file": "de_gsd-ud-test.conllu"
+        }
+      }
+    },
+    {
+      "language": "es",
+      "dir": "es",
+      "source": "UD_Spanish-GSD",
+      "url": "https://github.com/UniversalDependencies/UD_Spanish-GSD",
+      "licence": "CC-BY-SA-4.0",
+      "splits": {
+        "dev": {
+          "sentences": 1400,
+          "sha256": "63dd936960058bd72ae94cf5de9e3b9d0dc37d0e1901cc3a9389d301d1d5c86c",
+          "source_file": "es_gsd-ud-dev.conllu"
+        },
+        "test": {
+          "sentences": 427,
+          "sha256": "094491beecba894f0f9605a95072ce04013f8ebf99512b9979c47cc2d13abd46",
+          "source_file": "es_gsd-ud-test.conllu"
+        }
+      }
+    },
+    {
+      "language": "fr",
+      "dir": "fr",
+      "source": "UD_French-GSD",
+      "url": "https://github.com/UniversalDependencies/UD_French-GSD",
+      "licence": "CC-BY-SA-4.0",
+      "splits": {
+        "dev": {
+          "sentences": 1476,
+          "sha256": "2f18bf3de785f903bc327b813e16ab50bdda07f4025de809fb2475a446938c94",
+          "source_file": "fr_gsd-ud-dev.conllu"
+        },
+        "test": {
+          "sentences": 416,
+          "sha256": "0a07ae456c6b4c5baea0d2710b3214ee71389868bf79823ac8bb651d1b7b3d93",
+          "source_file": "fr_gsd-ud-test.conllu"
+        }
+      }
+    },
+    {
+      "language": "ru",
+      "dir": "ru",
+      "source": "UD_Russian-GSD",
+      "url": "https://github.com/UniversalDependencies/UD_Russian-GSD",
+      "licence": "CC-BY-SA-4.0",
+      "splits": {
+        "dev": {
+          "sentences": 579,
+          "sha256": "63895f7dd20ea130151a1af0576a264cfb852a2c73def778a91ab10347813a89",
+          "source_file": "ru_gsd-ud-dev.conllu"
+        },
+        "test": {
+          "sentences": 601,
+          "sha256": "9af64cedbfe2632614e7086f1437096dbdaf1bf8e8a898d952e5218691824bcd",
+          "source_file": "ru_gsd-ud-test.conllu"
+        }
+      }
+    },
+    {
       "language": "th",
       "dir": "th",
       "source": "UD_Thai-PUD",

@@ -10,7 +10,7 @@ in failure mode, in speed, and in licence?**
 
 ## Results
 
-Latest run: `test` split, seven languages, 28 rows. Full tables in
+Latest run: `test` split, eleven languages, 32 rows. Full tables in
 [`results/RESULTS.md`](results/RESULTS.md); raw data in `results/results.json`.
 
 | language | best tokenizer | F1 | this engine |
@@ -22,6 +22,10 @@ Latest run: `test` split, seven languages, 28 rows. Full tables in
 | Vietnamese | `nexaloid` | **0.7396** | 0.7396 |
 | Korean | `nexaloid` | **0.9363** | 0.9363 |
 | Arabic | `nexaloid` | **0.9574** | 0.9574 |
+| German | `nexaloid` | **0.8759** | 0.8759 |
+| Spanish | `nexaloid` | **0.9513** | 0.9513 |
+| French | `nexaloid` | **0.8703** | 0.8703 |
+| Russian | `nexaloid` | **0.8490** | 0.8490 |
 
 Vietnamese is scored with the base dictionary only: UD words are multi-syllable while the
 engine's `vi` profile splits at syllable boundaries (2,174 splits, 0 merges), so the row
@@ -30,6 +34,8 @@ UD train lifted F1 to 0.800, still far below the 60 % error-reduction release ga
 pack is not shipped.
 
 Korean and Arabic are measured with the base dictionary only. Korean UD tokens are eojeol and the `ko` profile keeps them whole (48 merges, 406 splits); Arabic is space-delimited and the boundary profile contributes rules (658 merges, 0 splits). Indonesian was dropped from the run: the engine has no `id` profile, and a benchmark row for an unsupported tag would report a configuration error as a score.
+
+German, Spanish, French and Russian also use the base dictionary only. Their errors are merge-heavy: German 919 merges and 340 splits, French 783 and 18, Russian 564 and 417, Spanish 366 and 7. Merges are places where the engine joined words the treebank keeps apart (compounds, contractions); splits are the opposite. A high F1 can hide either, which is why both columns stay next to it.
 
 Two things must be read with the table:
 

@@ -16,6 +16,10 @@ Every number is boundary F1 over UTF-8 byte spans against the frozen gold in `da
 | Vietnamese (vi) | `nexaloid` | **0.7396** | dictionary |
 | Korean (ko) | `nexaloid` | **0.9363** | dictionary |
 | Arabic (ar) | `nexaloid` | **0.9574** | dictionary |
+| German (de) | `nexaloid` | **0.8759** | dictionary |
+| Spanish (es) | `nexaloid` | **0.9513** | dictionary |
+| French (fr) | `nexaloid` | **0.8703** | dictionary |
+| Russian (ru) | `nexaloid` | **0.8490** | dictionary |
 
 ## Caveats that change how these numbers should be read
 
@@ -100,4 +104,36 @@ Gold: UD_Arabic-PADT test (680 sentences).
 | tokenizer | family | F1 | P | R | merges | splits | chars/s | scored | licence |
 |---|---|---|---|---|---|---|---|---|---|
 | `nexaloid` | dictionary | **0.9574** | 0.9720 | 0.9432 | 658 | 0 | 608,340 | 680 | apache-2.0 |
+
+## German (de)
+
+Gold: UD_German-GSD test (977 sentences).
+
+| tokenizer | family | F1 | P | R | merges | splits | chars/s | scored | licence |
+|---|---|---|---|---|---|---|---|---|---|
+| `nexaloid` | dictionary | **0.8759** | 0.8964 | 0.8564 | 919 | 340 | 962,273 | 977 | apache-2.0 |
+
+## Spanish (es)
+
+Gold: UD_Spanish-GSD test (427 sentences).
+
+| tokenizer | family | F1 | P | R | merges | splits | chars/s | scored | licence |
+|---|---|---|---|---|---|---|---|---|---|
+| `nexaloid` | dictionary | **0.9513** | 0.9663 | 0.9368 | 366 | 7 | 754,217 | 427 | apache-2.0 |
+
+## French (fr)
+
+Gold: UD_French-GSD test (416 sentences).
+
+| tokenizer | family | F1 | P | R | merges | splits | chars/s | scored | licence |
+|---|---|---|---|---|---|---|---|---|---|
+| `nexaloid` | dictionary | **0.8703** | 0.9075 | 0.8361 | 783 | 18 | 584,814 | 416 | apache-2.0 |
+
+## Russian (ru)
+
+Gold: UD_Russian-GSD test (601 sentences).
+
+| tokenizer | family | F1 | P | R | merges | splits | chars/s | scored | licence |
+|---|---|---|---|---|---|---|---|---|---|
+| `nexaloid` | dictionary | **0.8490** | 0.8381 | 0.8601 | 564 | 417 | 678,094 | 601 | apache-2.0 |
 
