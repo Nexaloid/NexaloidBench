@@ -10,7 +10,7 @@ in failure mode, in speed, and in licence?**
 
 ## Results
 
-Latest run: `test` split, five languages, 26 rows. Full tables in
+Latest run: `test` split, seven languages, 28 rows. Full tables in
 [`results/RESULTS.md`](results/RESULTS.md); raw data in `results/results.json`.
 
 | language | best tokenizer | F1 | this engine |
@@ -20,12 +20,16 @@ Latest run: `test` split, five languages, 26 rows. Full tables in
 | Thai | `nexaloid+pack` | **0.8480** | 0.8480 |
 | English | `nexaloid` | **0.9782** | 0.9782 |
 | Vietnamese | `nexaloid` | **0.7396** | 0.7396 |
+| Korean | `nexaloid` | **0.9363** | 0.9363 |
+| Arabic | `nexaloid` | **0.9574** | 0.9574 |
 
 Vietnamese is scored with the base dictionary only: UD words are multi-syllable while the
 engine's `vi` profile splits at syllable boundaries (2,174 splits, 0 merges), so the row
 measures the word-joining gap rather than a solved problem. A frequency lexicon built from
 UD train lifted F1 to 0.800, still far below the 60 % error-reduction release gate; that
 pack is not shipped.
+
+Korean and Arabic are measured with the base dictionary only. Korean UD tokens are eojeol and the `ko` profile keeps them whole (48 merges, 406 splits); Arabic is space-delimited and the boundary profile contributes rules (658 merges, 0 splits). Indonesian was dropped from the run: the engine has no `id` profile, and a benchmark row for an unsupported tag would report a configuration error as a score.
 
 Two things must be read with the table:
 

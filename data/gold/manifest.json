@@ -41,6 +41,44 @@
       }
     },
     {
+      "language": "ko",
+      "dir": "ko",
+      "source": "UD_Korean-GSD",
+      "url": "https://github.com/UniversalDependencies/UD_Korean-GSD",
+      "licence": "CC-BY-SA-4.0",
+      "splits": {
+        "dev": {
+          "sentences": 950,
+          "sha256": "0624de0cb13bb64c61e35bc044cffe581456653f54ab74513d08c1947686351d",
+          "source_file": "ko_gsd-ud-dev.conllu"
+        },
+        "test": {
+          "sentences": 989,
+          "sha256": "d4761af3b836b8036026c9108a8c93d0166512a988d753b398a0bd3e91670c8e",
+          "source_file": "ko_gsd-ud-test.conllu"
+        }
+      }
+    },
+    {
+      "language": "ar",
+      "dir": "ar",
+      "source": "UD_Arabic-PADT",
+      "url": "https://github.com/UniversalDependencies/UD_Arabic-PADT",
+      "licence": "CC-BY-SA-4.0",
+      "splits": {
+        "dev": {
+          "sentences": 909,
+          "sha256": "cde21fcb9aadb23a55703dfc2431ba004c8ddd80e145a87670705eee81960c7a",
+          "source_file": "ar_padt-ud-dev.conllu"
+        },
+        "test": {
+          "sentences": 680,
+          "sha256": "bba286789176e8434dee88fc8e959db10043781bb52a811d590a5141298ec85c",
+          "source_file": "ar_padt-ud-test.conllu"
+        }
+      }
+    },
+    {
       "language": "th",
       "dir": "th",
       "source": "UD_Thai-PUD",

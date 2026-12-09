@@ -33,7 +33,6 @@ GOLD_DIR = ROOT / "data" / "gold"
 MANIFEST = GOLD_DIR / "manifest.json"
 PROXY = os.environ.get("NEXALOID_PROXY")
 
-UD_ZH = ("UD_Chinese-GSD", "zh_gsd", {"dev": "dev", "test": "test"})
 REUSED = {
     "th": (WORKSPACE / "NexaloidThai" / "data" / "languages" / "th" / "gold", "UD_Thai-PUD", "CC-BY-SA-3.0"),
     "ja": (WORKSPACE / "NexaloidJapanese" / "data" / "languages" / "ja" / "gold", "UD_Japanese-GSD", "CC-BY-SA-4.0"),
@@ -53,33 +52,15 @@ def fetch(url: str, target: Path) -> None:
         target.write_bytes(response.read())
 
 
-def build_chinese(raw: Path) -> dict:
-    repo, prefix, splits = UD_ZH
-    entries = {}
-    for split in splits:
-        name = f"{prefix}-ud-{split}.conllu"
-        url = f"https://raw.githubusercontent.com/UniversalDependencies/{repo}/master/{name}"
-        source = raw / name
-        fetch(url, source)
-        sentences = gold.parse_conllu(source)
-        digest = gold.write(sentences, GOLD_DIR / "zh" / f"{split}.jsonl")
-        entries[split] = {
-            "sentences": len(sentences),
-            "sha256": digest,
-            "source_file": name,
-        }
-    return {
-        "language": "zh-Hans",
-        "dir": "zh",
-        "source": repo,
-        "url": f"https://github.com/UniversalDependencies/{repo}",
-        "licence": "CC-BY-SA-4.0",
-        "splits": entries,
-    }
+UD_TREES = [
+    ("UD_Chinese-GSD", "zh_gsd", "zh-Hans", "zh"),
+    ("UD_Vietnamese-VTB", "vi_vtb", "vi", "vi"),
+    ("UD_Korean-GSD", "ko_gsd", "ko", "ko"),
+    ("UD_Arabic-PADT", "ar_padt", "ar", "ar"),
+]
 
 
-def build_vietnamese(raw: Path) -> dict:
-    repo, prefix = "UD_Vietnamese-VTB", "vi_vtb"
+def build_ud(raw: Path, repo: str, prefix: str, language: str, directory: str) -> dict:
     entries = {}
     for split in ("dev", "test"):
         name = f"{prefix}-ud-{split}.conllu"
@@ -87,15 +68,15 @@ def build_vietnamese(raw: Path) -> dict:
         source = raw / name
         fetch(url, source)
         sentences = gold.parse_conllu(source)
-        digest = gold.write(sentences, GOLD_DIR / "vi" / f"{split}.jsonl")
+        digest = gold.write(sentences, GOLD_DIR / directory / f"{split}.jsonl")
         entries[split] = {
             "sentences": len(sentences),
             "sha256": digest,
             "source_file": name,
         }
     return {
-        "language": "vi",
-        "dir": "vi",
+        "language": language,
+        "dir": directory,
         "source": repo,
         "url": f"https://github.com/UniversalDependencies/{repo}",
         "licence": "CC-BY-SA-4.0",
@@ -148,7 +129,7 @@ def main(argv: list[str] | None = None) -> int:
         print("gold hashes " + ("PASS" if not failed else f"FAIL ({failed})"))
         return 1 if failed else 0
 
-    languages = [build_chinese(args.raw), build_vietnamese(args.raw)]
+    languages = [build_ud(args.raw, *spec) for spec in UD_TREES]
     for tag, (directory, source, licence) in REUSED.items():
         languages.append(reuse(tag, directory, source, licence))
 

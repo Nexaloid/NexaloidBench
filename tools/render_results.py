@@ -21,6 +21,8 @@ LANGUAGE_NAMES = {
     "th": "Thai (th)",
     "en": "English (en)",
     "vi": "Vietnamese (vi)",
+    "ko": "Korean (ko)",
+    "ar": "Arabic (ar)",
 }
 GOLD_NAMES = {
     "zh": "UD_Chinese-GSD test (500 sentences)",
@@ -28,6 +30,8 @@ GOLD_NAMES = {
     "th": "UD_Thai-PUD test (800 sentences)",
     "en": "UD_English-EWT test (2,077 sentences)",
     "vi": "UD_Vietnamese-VTB test (800 sentences)",
+    "ko": "UD_Korean-GSD test (989 sentences)",
+    "ar": "UD_Arabic-PADT test (680 sentences)",
 }
 
 
@@ -79,7 +83,7 @@ def main(argv: list[str] | None = None) -> int:
         "| language | best tokenizer | F1 | family |",
         "|---|---|---|---|",
     ]
-    for language in ("zh", "ja", "th", "en", "vi"):
+    for language in ("zh", "ja", "th", "en", "vi", "ko", "ar"):
         group = [row for row in rows if row["language"] == language and not row["failed"]]
         if not group:
             continue
@@ -102,7 +106,7 @@ def main(argv: list[str] | None = None) -> int:
         "",
     ]
 
-    for language in ("zh", "ja", "th", "en", "vi"):
+    for language in ("zh", "ja", "th", "en", "vi", "ko", "ar"):
         group = sorted(
             [row for row in rows if row["language"] == language],
             key=lambda row: (-row["f1"], row["adapter"]),

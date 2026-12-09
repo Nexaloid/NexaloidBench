@@ -14,6 +14,8 @@ Every number is boundary F1 over UTF-8 byte spans against the frozen gold in `da
 | Thai (th) | `nexaloid+pack` | **0.8480** | dictionary |
 | English (en) | `nexaloid` | **0.9782** | rule |
 | Vietnamese (vi) | `nexaloid` | **0.7396** | dictionary |
+| Korean (ko) | `nexaloid` | **0.9363** | dictionary |
+| Arabic (ar) | `nexaloid` | **0.9574** | dictionary |
 
 ## Caveats that change how these numbers should be read
 
@@ -82,4 +84,20 @@ Gold: UD_Vietnamese-VTB test (800 sentences).
 | tokenizer | family | F1 | P | R | merges | splits | chars/s | scored | licence |
 |---|---|---|---|---|---|---|---|---|---|
 | `nexaloid` | dictionary | **0.7396** | 0.6776 | 0.8141 | 0 | 2174 | 577,013 | 800 | apache-2.0 |
+
+## Korean (ko)
+
+Gold: UD_Korean-GSD test (989 sentences).
+
+| tokenizer | family | F1 | P | R | merges | splits | chars/s | scored | licence |
+|---|---|---|---|---|---|---|---|---|---|
+| `nexaloid` | dictionary | **0.9363** | 0.9188 | 0.9544 | 48 | 406 | 451,618 | 989 | apache-2.0 |
+
+## Arabic (ar)
+
+Gold: UD_Arabic-PADT test (680 sentences).
+
+| tokenizer | family | F1 | P | R | merges | splits | chars/s | scored | licence |
+|---|---|---|---|---|---|---|---|---|---|
+| `nexaloid` | dictionary | **0.9574** | 0.9720 | 0.9432 | 658 | 0 | 608,340 | 680 | apache-2.0 |
 
