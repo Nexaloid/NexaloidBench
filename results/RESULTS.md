@@ -13,6 +13,7 @@ Every number is boundary F1 over UTF-8 byte spans against the frozen gold in `da
 | Japanese (ja) | `mecab-unidic` | **0.9911** | statistical |
 | Thai (th) | `nexaloid+pack` | **0.8480** | dictionary |
 | English (en) | `nexaloid` | **0.9782** | rule |
+| Vietnamese (vi) | `nexaloid` | **0.7396** | dictionary |
 
 ## Caveats that change how these numbers should be read
 
@@ -73,4 +74,12 @@ Gold: UD_English-EWT test (2,077 sentences).
 | `sacremoses-moses` | rule | **0.9567** | 0.9402 | 0.9738 | 95 | 189 | 936,922 | 1689 (388 failed) | lgpl-2.1 |
 | `uax29` | rule | **0.9457** | 0.9152 | 0.9783 | 28 | 480 | 138,913 | 2077 | mit |
 | `whitespace` | rule | **0.8111** | 0.8715 | 0.7585 | 2767 | 0 | 2,171,697 | 2077 | public-domain |
+
+## Vietnamese (vi)
+
+Gold: UD_Vietnamese-VTB test (800 sentences).
+
+| tokenizer | family | F1 | P | R | merges | splits | chars/s | scored | licence |
+|---|---|---|---|---|---|---|---|---|---|
+| `nexaloid` | dictionary | **0.7396** | 0.6776 | 0.8141 | 0 | 2174 | 577,013 | 800 | apache-2.0 |
 
