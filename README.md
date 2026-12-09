@@ -45,7 +45,6 @@ German, Spanish, French and Russian also use the base dictionary only. Their err
 Traditional Chinese is the same UD test gold converted with OpenCC `s2t`; the conversion is one character to one character, so the word boundaries are inherited, not independently annotated. The 0.7930 measures the zh-Hant routing and dictionary on traditional script, not a second human annotation.
 
 Two things must be read with the table:
-
 - **Japanese is not a fair race.** MeCab + UniDic agrees with the UD treebank at 0.991
   because the treebank's word boundaries follow UniDic short-unit words. That is a
   shared convention, not a better analyser. Our 0.947 is measured against the same
@@ -54,6 +53,10 @@ Two things must be read with the table:
 - **A number without its failure mode is half a number.** Every row records merges and
   splits: the same F1 can come from joining too much or cutting too much, and those are
   opposite engineering problems.
+
+All 19 builtin profiles are accounted for in [`docs/coverage.md`](docs/coverage.md): 16 are
+scored here on human gold, `km`/`lo`/`my` are scored in their own repositories against silver
+references, and `und` is the routing fallback with a core test.
 
 ## What is measured
 
