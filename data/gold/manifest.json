@@ -231,6 +231,20 @@
       }
     },
     {
+      "language": "zh-Hant",
+      "dir": "zh-Hant",
+      "source": "UD_Chinese-GSD (OpenCC s2t)",
+      "url": "https://github.com/UniversalDependencies/UD_Chinese-GSD",
+      "licence": "CC-BY-SA-4.0",
+      "note": "script-converted from the Chinese test gold; word boundaries are inherited, not independently annotated in traditional Chinese; regenerated with OpenCC installed",
+      "splits": {
+        "test": {
+          "sentences": 500,
+          "sha256": "94d9d96c1b4c1c6342fe76ad1a9aa9c55edfa2e00db6b63efda91c7e0e3a6178"
+        }
+      }
+    },
+    {
       "language": "th",
       "dir": "th",
       "source": "UD_Thai-PUD",

@@ -92,6 +92,65 @@ def build_ud(raw: Path, repo: str, prefix: str, language: str, directory: str) -
     }
 
 
+def build_zh_hant(raw: Path) -> dict:
+    """Convert the Chinese test gold to traditional script with OpenCC.
+
+    The conversion is one character to one character, so the word spans are unchanged;
+    the measurement therefore tests the zh-Hant routing and dictionary on the same
+    boundaries, not an independently annotated traditional corpus.
+    """
+    target = GOLD_DIR / "zh-Hant" / "test.jsonl"
+    source = GOLD_DIR / "zh" / "test.jsonl"
+    converted = False
+    try:
+        from opencc import OpenCC  # noqa: PLC0415
+    except ImportError:
+        if not target.is_file():
+            raise SystemExit("OpenCC is required to build the zh-Hant gold")
+    else:
+        cc = OpenCC("s2t")
+        rows = []
+        for line in source.read_text(encoding="utf-8").splitlines():
+            if not line.strip():
+                continue
+            row = json.loads(line)
+            text = row["text"]
+            traditional = cc.convert(text)
+            if len(traditional) != len(text):
+                continue
+            old = text.encode("utf-8")
+            spans = []
+            for start, end in row["spans"]:
+                start_char = len(old[:start].decode("utf-8"))
+                end_char = len(old[:end].decode("utf-8"))
+                spans.append(
+                    [
+                        len(traditional[:start_char].encode("utf-8")),
+                        len(traditional[:end_char].encode("utf-8")),
+                    ]
+                )
+            rows.append({"text": traditional, "spans": spans})
+        target.parent.mkdir(parents=True, exist_ok=True)
+        with target.open("w", encoding="utf-8", newline="\n") as handle:
+            for row in rows:
+                handle.write(json.dumps(row, ensure_ascii=False) + "\n")
+        converted = True
+    rows = gold.load(target)
+    return {
+        "language": "zh-Hant",
+        "dir": "zh-Hant",
+        "source": "UD_Chinese-GSD (OpenCC s2t)",
+        "url": "https://github.com/UniversalDependencies/UD_Chinese-GSD",
+        "licence": "CC-BY-SA-4.0",
+        "note": (
+            "script-converted from the Chinese test gold; word boundaries are inherited, "
+            "not independently annotated in traditional Chinese"
+            + ("" if converted else "; regenerated with OpenCC installed")
+        ),
+        "splits": {"test": {"sentences": len(rows), "sha256": gold.sha256(target)}},
+    }
+
+
 def reuse(tag: str, directory: Path, source: str, licence: str) -> dict:
     entries = {}
     for split in ("dev", "test"):
@@ -138,6 +197,7 @@ def main(argv: list[str] | None = None) -> int:
         return 1 if failed else 0
 
     languages = [build_ud(args.raw, *spec) for spec in UD_TREES]
+    languages.append(build_zh_hant(args.raw))
     for tag, (directory, source, licence) in REUSED.items():
         languages.append(reuse(tag, directory, source, licence))
 

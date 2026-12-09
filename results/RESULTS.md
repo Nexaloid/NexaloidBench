@@ -10,6 +10,7 @@ Every number is boundary F1 over UTF-8 byte spans against the frozen gold in `da
 | language | best tokenizer | F1 | family |
 |---|---|---|---|
 | Chinese (zh-Hans) | `nexaloid` | **0.7931** | dictionary |
+| Chinese (zh-Hant) | `nexaloid` | **0.7930** | dictionary |
 | Japanese (ja) | `mecab-unidic` | **0.9911** | statistical |
 | Thai (th) | `nexaloid+pack` | **0.8480** | dictionary |
 | English (en) | `nexaloid` | **0.9782** | rule |
@@ -44,6 +45,14 @@ Gold: UD_Chinese-GSD test (500 sentences).
 | `thulac` | statistical | **0.6974** | 0.7215 | 0.6749 | 1751 | 1001 | 62,817 | 500 | thulac |
 | `uax29` | rule | **0.4352** | 0.3622 | 0.5450 | 0 | 5464 | 83,160 | 500 | mit |
 | `whitespace` | rule | **0.0011** | 0.0132 | 0.0006 | 522 | 0 | 2,326,918 | 500 | public-domain |
+
+## Chinese (zh-Hant)
+
+Gold: UD_Chinese-GSD s2t via OpenCC (500 sentences).
+
+| tokenizer | family | F1 | P | R | merges | splits | chars/s | scored | licence |
+|---|---|---|---|---|---|---|---|---|---|
+| `nexaloid` | dictionary | **0.7930** | 0.8092 | 0.7774 | 1068 | 548 | 53,838 | 500 | apache-2.0 |
 
 ## Japanese (ja)
 

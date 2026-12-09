@@ -776,6 +776,27 @@
       "seconds": 0.008,
       "notes": "",
       "errors": []
+    },
+    {
+      "language": "zh-Hant",
+      "split": "test",
+      "adapter": "nexaloid",
+      "kind": "dictionary",
+      "licence": "apache-2.0",
+      "version": "2.4.0",
+      "sentences": 500,
+      "failed": 0,
+      "gold_tokens": 12010,
+      "predicted_tokens": 11538,
+      "precision": 0.8092,
+      "recall": 0.7774,
+      "f1": 0.793,
+      "merges": 1068,
+      "splits": 548,
+      "chars_per_second": 53838.0,
+      "seconds": 0.357,
+      "notes": "",
+      "errors": []
     }
   ]
 }

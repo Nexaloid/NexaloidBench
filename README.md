@@ -10,12 +10,13 @@ in failure mode, in speed, and in licence?**
 
 ## Results
 
-Latest run: `test` split, fifteen languages, 36 rows. Full tables in
+Latest run: `test` split, sixteen languages, 37 rows. Full tables in
 [`results/RESULTS.md`](results/RESULTS.md); raw data in `results/results.json`.
 
 | language | best tokenizer | F1 | this engine |
 |---|---|---|---|
 | Chinese | `nexaloid` | **0.7931** | 0.7931 |
+| Chinese (traditional) | `nexaloid` | **0.7930** | 0.7930 |
 | Japanese | `mecab-unidic` | 0.9911 | 0.9471 (`nexaloid+pack`) |
 | Thai | `nexaloid+pack` | **0.8480** | 0.8480 |
 | English | `nexaloid` | **0.9782** | 0.9782 |
@@ -40,6 +41,8 @@ pack is not shipped.
 Korean and Arabic are measured with the base dictionary only. Korean UD tokens are eojeol and the `ko` profile keeps them whole (48 merges, 406 splits); Arabic is space-delimited and the boundary profile contributes rules (658 merges, 0 splits). Indonesian was dropped from the run: the engine has no `id` profile, and a benchmark row for an unsupported tag would report a configuration error as a score.
 
 German, Spanish, French and Russian also use the base dictionary only. Their errors are merge-heavy: German 919 merges and 340 splits, French 783 and 18, Russian 564 and 417, Spanish 366 and 7. Merges are places where the engine joined words the treebank keeps apart (compounds, contractions); splits are the opposite. A high F1 can hide either, which is why both columns stay next to it. Hindi is nearly solved by the rule layer (0 merges, 102 splits). Turkish is the opposite: 1,124 merges against 27 splits, because the engine joins suffix sequences the treebank keeps as separate words. Hebrew has 590 merges and no splits; Greek 380 and 23.
+
+Traditional Chinese is the same UD test gold converted with OpenCC `s2t`; the conversion is one character to one character, so the word boundaries are inherited, not independently annotated. The 0.7930 measures the zh-Hant routing and dictionary on traditional script, not a second human annotation.
 
 Two things must be read with the table:
 

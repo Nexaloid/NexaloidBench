@@ -17,6 +17,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 LANGUAGE_NAMES = {
     "zh": "Chinese (zh-Hans)",
+    "zh-Hant": "Chinese (zh-Hant)",
     "ja": "Japanese (ja)",
     "th": "Thai (th)",
     "en": "English (en)",
@@ -34,6 +35,7 @@ LANGUAGE_NAMES = {
 }
 GOLD_NAMES = {
     "zh": "UD_Chinese-GSD test (500 sentences)",
+    "zh-Hant": "UD_Chinese-GSD s2t via OpenCC (500 sentences)",
     "ja": "UD_Japanese-GSD test (543 sentences)",
     "th": "UD_Thai-PUD test (800 sentences)",
     "en": "UD_English-EWT test (2,077 sentences)",
@@ -99,7 +101,7 @@ def main(argv: list[str] | None = None) -> int:
         "| language | best tokenizer | F1 | family |",
         "|---|---|---|---|",
     ]
-    for language in ("zh", "ja", "th", "en", "vi", "ko", "ar", "de", "es", "fr", "ru", "hi", "tr", "he", "el"):
+    for language in ("zh", "zh-Hant", "ja", "th", "en", "vi", "ko", "ar", "de", "es", "fr", "ru", "hi", "tr", "he", "el"):
         group = [row for row in rows if row["language"] == language and not row["failed"]]
         if not group:
             continue
@@ -122,7 +124,7 @@ def main(argv: list[str] | None = None) -> int:
         "",
     ]
 
-    for language in ("zh", "ja", "th", "en", "vi", "ko", "ar", "de", "es", "fr", "ru", "hi", "tr", "he", "el"):
+    for language in ("zh", "zh-Hant", "ja", "th", "en", "vi", "ko", "ar", "de", "es", "fr", "ru", "hi", "tr", "he", "el"):
         group = sorted(
             [row for row in rows if row["language"] == language],
             key=lambda row: (-row["f1"], row["adapter"]),
