@@ -55,7 +55,7 @@ def main(argv: list[str] | None = None) -> int:
 
     rows = []
     skipped: list[str] = []
-    aliases = {"zh": "zh-Hans", "th": "th", "ja": "ja", "en": "en"}
+    aliases = {"zh": "zh-Hans", "th": "th", "ja": "ja", "en": "en", "vi": "vi"}
     for language in languages:
         for name in (names or ["nexaloid", *registry.available()]):
             if name == "nexaloid":

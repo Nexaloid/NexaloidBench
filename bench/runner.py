@@ -19,7 +19,7 @@ from .metrics import Score, score
 GOLD_DIR = Path(__file__).resolve().parents[1] / "data" / "gold"
 
 # Gold directories are named by the short tag; adapters declare BCP-47 tags.
-ALIASES = {"zh": "zh-Hans", "th": "th", "ja": "ja", "en": "en"}
+ALIASES = {"zh": "zh-Hans", "th": "th", "ja": "ja", "en": "en", "vi": "vi"}
 
 
 @dataclass

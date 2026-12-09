@@ -51,8 +51,10 @@ def parse_conllu(path: Path) -> list[Sentence]:
 
     for raw in path.read_text(encoding="utf-8").splitlines():
         line = raw.rstrip("\n")
-        if line.startswith("# text = "):
-            text = line[len("# text = "):]
+        if line.startswith("# text ="):
+            text = line[len("# text ="):]
+            if text.startswith(" "):
+                text = text[1:]
             continue
         if not line.strip():
             flush()

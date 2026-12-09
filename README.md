@@ -10,7 +10,7 @@ in failure mode, in speed, and in licence?**
 
 ## Results
 
-Latest run: `test` split, four languages, 25 rows. Full tables in
+Latest run: `test` split, five languages, 26 rows. Full tables in
 [`results/RESULTS.md`](results/RESULTS.md); raw data in `results/results.json`.
 
 | language | best tokenizer | F1 | this engine |
@@ -19,6 +19,13 @@ Latest run: `test` split, four languages, 25 rows. Full tables in
 | Japanese | `mecab-unidic` | 0.9911 | 0.9471 (`nexaloid+pack`) |
 | Thai | `nexaloid+pack` | **0.8480** | 0.8480 |
 | English | `nexaloid` | **0.9782** | 0.9782 |
+| Vietnamese | `nexaloid` | **0.7396** | 0.7396 |
+
+Vietnamese is scored with the base dictionary only: UD words are multi-syllable while the
+engine's `vi` profile splits at syllable boundaries (2,174 splits, 0 merges), so the row
+measures the word-joining gap rather than a solved problem. A frequency lexicon built from
+UD train lifted F1 to 0.800, still far below the 60 % error-reduction release gate; that
+pack is not shipped.
 
 Two things must be read with the table:
 

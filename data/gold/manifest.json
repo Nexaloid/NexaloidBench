@@ -22,6 +22,25 @@
       }
     },
     {
+      "language": "vi",
+      "dir": "vi",
+      "source": "UD_Vietnamese-VTB",
+      "url": "https://github.com/UniversalDependencies/UD_Vietnamese-VTB",
+      "licence": "CC-BY-SA-4.0",
+      "splits": {
+        "dev": {
+          "sentences": 1123,
+          "sha256": "d2b3cff1fad31f72cd471fad8c47e90281a7dd234984cdc1649df1f0e958ab83",
+          "source_file": "vi_vtb-ud-dev.conllu"
+        },
+        "test": {
+          "sentences": 800,
+          "sha256": "8ef20e01f887aced8af3d0f5b32387be6c1fdb42a549de83ebb298f71c002070",
+          "source_file": "vi_vtb-ud-test.conllu"
+        }
+      }
+    },
+    {
       "language": "th",
       "dir": "th",
       "source": "UD_Thai-PUD",

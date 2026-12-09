@@ -78,6 +78,31 @@ def build_chinese(raw: Path) -> dict:
     }
 
 
+def build_vietnamese(raw: Path) -> dict:
+    repo, prefix = "UD_Vietnamese-VTB", "vi_vtb"
+    entries = {}
+    for split in ("dev", "test"):
+        name = f"{prefix}-ud-{split}.conllu"
+        url = f"https://raw.githubusercontent.com/UniversalDependencies/{repo}/master/{name}"
+        source = raw / name
+        fetch(url, source)
+        sentences = gold.parse_conllu(source)
+        digest = gold.write(sentences, GOLD_DIR / "vi" / f"{split}.jsonl")
+        entries[split] = {
+            "sentences": len(sentences),
+            "sha256": digest,
+            "source_file": name,
+        }
+    return {
+        "language": "vi",
+        "dir": "vi",
+        "source": repo,
+        "url": f"https://github.com/UniversalDependencies/{repo}",
+        "licence": "CC-BY-SA-4.0",
+        "splits": entries,
+    }
+
+
 def reuse(tag: str, directory: Path, source: str, licence: str) -> dict:
     entries = {}
     for split in ("dev", "test"):
@@ -123,7 +148,7 @@ def main(argv: list[str] | None = None) -> int:
         print("gold hashes " + ("PASS" if not failed else f"FAIL ({failed})"))
         return 1 if failed else 0
 
-    languages = [build_chinese(args.raw)]
+    languages = [build_chinese(args.raw), build_vietnamese(args.raw)]
     for tag, (directory, source, licence) in REUSED.items():
         languages.append(reuse(tag, directory, source, licence))
 
